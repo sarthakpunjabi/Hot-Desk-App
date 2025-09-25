@@ -1,0 +1,314 @@
+{
+  "meta": {
+    "name": "SON Profile - Exact Design System (derived from screenshot)",
+    "version": "1.0.0",
+    "description": "Visual tokens, component specs and usage rules for replicating the SON profile aesthetic (split-screen sign-up + frosted calendar + avatar cluster). Does NOT include any image text/content.",
+    "sourceNotes": "Derived from an example split-screen UI: warm pale gradient left pane, image-rich right pane with frosted UI overlays and rounded corners."
+  },
+  "tokens": {
+    "colors": {
+      "primary": { "hex": "#FFD54F", "rgba": "rgba(255,213,79,1)", "usage": ["primary buttons", "accent highlights"] },
+      "primary_dark": { "hex": "#FFCA28", "rgba": "rgba(255,202,40,1)", "usage": ["hover/active for primary"] },
+      "bg_start": { "hex": "#F7F9FB", "rgba": "rgba(247,249,251,1)", "usage": ["left pane top gradient"] },
+      "bg_end": { "hex": "#FFF8E5", "rgba": "rgba(255,248,229,1)", "usage": ["left pane bottom gradient"] },
+      "card_frosted": { "hex": null, "rgba": "rgba(255,255,255,0.60)", "usage": ["calendar cards, overlay panels (use with backdrop-filter)"] },
+      "card_solid": { "hex": "#FFFFFF", "rgba": "rgba(255,255,255,1)", "usage": ["form inputs, OAuth buttons background"] },
+      "text_primary": { "hex": "#1F2933", "rgba": "rgba(31,41,51,1)", "usage": ["primary body text, headings"] },
+      "text_secondary": { "hex": "#6B7280", "rgba": "rgba(107,114,128,1)", "usage": ["labels, helper text"] },
+      "muted": { "hex": "#9CA3AF", "rgba": "rgba(156,163,175,1)", "usage": ["placeholders, disabled text"] },
+      "border": { "hex": null, "rgba": "rgba(16,24,40,0.06)", "usage": ["subtle separators, input borders"] },
+      "shadow_dark": { "hex": null, "rgba": "rgba(16,24,40,0.08)", "usage": ["elevation shadows"] },
+      "success": { "hex": "#2F9E44", "rgba": "rgba(47,158,68,1)" },
+      "error": { "hex": "#E85959", "rgba": "rgba(232,89,89,1)" }
+    },
+    "computedContrast": {
+      "primary_on_black": 14.88,
+      "primary_on_white": 1.41,
+      "text_primary_on_bg_start": 13.98,
+      "text_primary_on_bg_end": 13.92,
+      "text_secondary_on_bg_start": 4.58
+    },
+    "typography": {
+      "fontStack": "Inter, Poppins, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
+      "baseFontSizePx": 16,
+      "scale": {
+        "h1": { "sizePx": 36, "sizeRem": 2.25, "lineHeight": 1.2, "weight": 600, "letterSpacing": "-0.02em" },
+        "h2": { "sizePx": 28, "sizeRem": 1.75, "lineHeight": 1.25, "weight": 600 },
+        "h3": { "sizePx": 20, "sizeRem": 1.25, "lineHeight": 1.3, "weight": 600 },
+        "body": { "sizePx": 16, "sizeRem": 1, "lineHeight": 1.45, "weight": 400 },
+        "small": { "sizePx": 14, "sizeRem": 0.875, "lineHeight": 1.4, "weight": 400 }
+      },
+      "labels": { "sizePx": 12, "sizeRem": 0.75, "weight": 500, "color": "text_secondary" }
+    },
+    "spacing": {
+      "baseline": 8,
+      "s0": 4,
+      "s1": 8,
+      "s2": 12,
+      "s3": 16,
+      "s4": 24,
+      "s5": 32,
+      "s6": 48,
+      "s7": 64
+    },
+    "radii": {
+      "sm": 8,
+      "md": 12,
+      "lg": 16,
+      "xl": 24,
+      "pill": 9999
+    },
+    "shadows": {
+      "elevation_1": "0px 1px 3px rgba(16,24,40,0.05)",
+      "elevation_2": "0px 8px 24px rgba(16,24,40,0.08)",
+      "card": "0px 4px 12px rgba(16,24,40,0.08)"
+    },
+    "borders": {
+      "width": 1,
+      "color": "border",
+      "inputRadius": 12
+    },
+    "zIndex": {
+      "base": 0,
+      "card": 10,
+      "overlay": 50,
+      "modal": 100
+    }
+  },
+  "layout": {
+    "grid": {
+      "columns": 12,
+      "gutterPx": 24,
+      "containerMaxWidthPx": 1200
+    },
+    "breakpointsPx": {
+      "xs": 360,
+      "sm": 640,
+      "md": 920,
+      "lg": 1200,
+      "xl": 1440
+    },
+    "splitScreen": {
+      "leftPane": {
+        "preferredWidthPercent": 40,
+        "minWidthPx": 320,
+        "background": { "type": "linear-gradient", "from": "bg_start", "to": "bg_end", "angle": "180deg" },
+        "padding": { "desktop": 48, "mobile": 24 }
+      },
+      "rightPane": {
+        "preferredWidthPercent": 60,
+        "minWidthPx": 420,
+        "imageTreatment": {
+          "cornerRadiiPx": { "topLeft": 0, "topRight": 24, "bottomRight": 24, "bottomLeft": 0 },
+          "overlayGradient": "linear-gradient(90deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.00) 35%)"
+        },
+        "overlayPadding": 24
+      }
+    },
+    "baselineGridPx": 8
+  },
+  "components": {
+    "form": {
+      "container": { "width": "100%", "maxWidthPx": 420, "align": "left" },
+      "label": { "typographyRef": "tokens.typography.labels", "marginBottomPx": 8 },
+      "input": {
+        "heightPx": 48,
+        "padding": "12px 16px",
+        "borderRadiusPx": 12,
+        "background": "card_solid",
+        "border": { "widthPx": 0, "color": "transparent" },
+        "insetShadow": "inset 0px 1px 3px rgba(16,24,40,0.03)",
+        "placeholderColor": "muted",
+        "fontSizePx": 16,
+        "iconRight": { "sizePx": 18, "touchPaddingPx": 12 },
+        "states": {
+          "focus": {
+            "outline": "2px solid rgba(255,213,79,0.18)",
+            "boxShadow": "0 0 0 4px rgba(255,213,79,0.08)"
+          },
+          "error": {
+            "borderColor": "error",
+            "boxShadow": "0 0 0 4px rgba(232,89,89,0.06)"
+          },
+          "disabled": {
+            "background": "rgba(255,255,255,0.6)",
+            "color": "muted"
+          }
+        }
+      },
+      "passwordToggle": { "iconSizePx": 18, "hitAreaPx": 40 },
+      "submitButton": {
+        "variant": "primary",
+        "heightPx": 52,
+        "padding": "14px 24px",
+        "borderRadiusPx": 26,
+        "background": "primary",
+        "textColor": "#000000",
+        "fontWeight": 600,
+        "fontSizePx": 16,
+        "boxShadow": "elevation_1",
+        "hover": { "background": "primary_dark", "transform": "translateY(-1px)" },
+        "active": { "transform": "translateY(0)" },
+        "disabled": { "background": "rgba(255,213,79,0.45)", "textColor": "muted", "cursor": "not-allowed" },
+        "focusVisible": { "outline": "3px solid rgba(31,41,51,0.06)" }
+      },
+      "oauthButtons": {
+        "heightPx": 44,
+        "borderRadiusPx": 12,
+        "border": "1px solid rgba(16,24,40,0.06)",
+        "background": "card_solid",
+        "iconLeftSizePx": 20,
+        "padding": "10px 18px",
+        "labelFontSizePx": 14
+      },
+      "formSpacing": {
+        "gapPx": 16,
+        "groupMarginPx": 24
+      }
+    },
+    "calendarWidget": {
+      "container": { "widthPx": 320, "borderRadiusPx": 12, "paddingPx": 12 },
+      "frostedGlass": {
+        "background": "card_frosted",
+        "backdropFilter": "blur(12px) saturate(120%)",
+        "border": "1px solid rgba(255,255,255,0.6)"
+      },
+      "dayCell": { "sizePx": 44, "typography": { "sizePx": 14, "weight": 500 }, "selected": { "background": "primary", "textColor": "#000000", "radiusPx": 10 } },
+      "eventCard": {
+        "heightPx": 64,
+        "padding": "12px",
+        "borderRadiusPx": 12,
+        "shadow": "card",
+        "metaTypo": { "sizePx": 13, "color": "muted" }
+      },
+      "weekStrip": { "paddingTopPx": 6, "dayLabelSizePx": 12, "opacity": 0.9 }
+    },
+    "avatarGroup": {
+      "sizesPx": { "sm": 28, "md": 40, "lg": 56 },
+      "overlapPx": -10,
+      "strokePx": 2,
+      "strokeColor": "#FFFFFF",
+      "shadow": "0px 2px 6px rgba(16,24,40,0.12)"
+    },
+    "card": {
+      "default": {
+        "background": "card_solid",
+        "paddingPx": 16,
+        "borderRadiusPx": 12,
+        "shadow": "card"
+      },
+      "compact": { "paddingPx": 12, "borderRadiusPx": 10 }
+    },
+    "modal": {
+      "overlay": "rgba(0,0,0,0.5)",
+      "container": { "maxWidthPx": 880, "widthPercent": 80, "paddingPx": 32, "borderRadiusPx": 24, "background": "#FFFFFF" }
+    }
+  },
+  "imageTreatment": {
+    "rightPanePhotos": {
+      "cornerRadiiPx": { "topRight": 24, "bottomRight": 24, "topLeft": 0, "bottomLeft": 0 },
+      "overlayElements": [
+        { "type": "avatarCluster", "position": { "xPercent": 75, "yPercent": 26 }, "zIndex": 20 },
+        { "type": "calendarCard", "position": { "xPercent": 60, "yPercent": 68 }, "zIndex": 15 }
+      ],
+      "colorOverlay": "linear-gradient(90deg, rgba(255,248,229,0.18) 0%, rgba(247,249,251,0.06) 60%)",
+      "imageScaleBehavior": "cover (object-fit:cover)"
+    }
+  },
+  "interactions": {
+    "transitions": {
+      "fastMs": 120,
+      "mediumMs": 250,
+      "slowMs": 400,
+      "easing": "cubic-bezier(0.4,0.0,0.2,1)"
+    },
+    "hover": {
+      "button": { "translateY": -1, "shadowIncrease": "0 6px 18px rgba(16,24,40,0.08)" },
+      "card": { "scale": 1.02, "shadow": "0 8px 24px rgba(16,24,40,0.10)" }
+    },
+    "focus": { "outlineStyle": "ring", "ringColor": "rgba(255,213,79,0.18)", "ringWidthPx": 4 }
+  },
+  "cssVariables": {
+    "--color-primary": "#FFD54F",
+    "--color-primary-dark": "#FFCA28",
+    "--color-bg-start": "#F7F9FB",
+    "--color-bg-end": "#FFF8E5",
+    "--color-text-primary": "#1F2933",
+    "--color-text-secondary": "#6B7280",
+    "--radius-md": "12px",
+    "--radius-xl": "24px",
+    "--shadow-card": "0px 4px 12px rgba(16,24,40,0.08)",
+    "--space-3": "16px",
+    "--space-4": "24px"
+  },
+  "tailwindExampleMapping": {
+    "themeExtend": {
+      "colors": {
+        "son-primary": "#FFD54F",
+        "son-primary-dark": "#FFCA28",
+        "son-bg-start": "#F7F9FB",
+        "son-bg-end": "#FFF8E5",
+        "son-text": "#1F2933",
+        "son-muted": "#9CA3AF"
+      },
+      "borderRadius": {
+        "md": "12px",
+        "lg": "16px",
+        "xl": "24px",
+        "pill": "9999px"
+      },
+      "boxShadow": {
+        "card": "0px 4px 12px rgba(16,24,40,0.08)"
+      },
+      "fontFamily": {
+        "sans": ["Inter", "Poppins", "system-ui"]
+      }
+    }
+  },
+  "examples": {
+    "signupFormLayout": {
+      "widthPx": 420,
+      "leftPaddingPx": 48,
+      "fields": [
+        { "type": "text", "heightPx": 48, "marginBottomPx": 16 },
+        { "type": "email", "heightPx": 48, "marginBottomPx": 16 },
+        { "type": "password", "heightPx": 48, "marginBottomPx": 24 }
+      ],
+      "primaryButton": { "text": "Submit", "heightPx": 52, "marginBottomPx": 12 }
+    },
+    "calendarOverlay": {
+      "sizePx": 320,
+      "position": { "anchor": "bottom-left", "offsetPx": { "x": 24, "y": 48 } },
+      "appearance": "frostedGlass"
+    }
+  },
+  "accessibility": {
+    "contrastGuidelines": {
+      "bodyTextMin": 4.5,
+      "largeTextMin": 3.0,
+      "uiComponentsMin": 3.0
+    },
+    "computedPairs": {
+      "primary_on_black": { "ratio": 14.88, "meetsWCAG": true },
+      "primary_on_white": { "ratio": 1.41, "meetsWCAG": false },
+      "text_primary_on_bg_start": { "ratio": 13.98, "meetsWCAG": true },
+      "text_secondary_on_bg_start": { "ratio": 4.58, "meetsWCAG": true }
+    },
+    "notes": "Avoid using white text on the primary yellow except for large display headings — black text on yellow passes contrast and is the recommended default for button labels."
+  },
+  "cursorGuidance": {
+    "short": "Provide this JSON as 'designTokens' context. Instruct Cursor to map token names to CSS/React styles and disallow copying any text from images. Use tokens for all sizes/colors; never hardcode pixel values except where indicated.",
+    "prompts": [
+      "Use tokens to produce a responsive split-screen sign-up screen matching the SON profile aesthetic. Use leftPane gradient (bg_start -> bg_end); rightPane should show image with overlay cards using frostedGlass settings.",
+      "When rendering primary buttons, use --color-primary background with black label text, 52px height, 26px radius, hover uses --color-primary-dark with transform translateY(-1px).",
+      "Position avatar clusters over the right image at relative coordinates (xPercent,yPercent) and apply 2px white stroke and a -10px overlap for stacked circles."
+    ],
+    "doNots": [
+      "Do not extract or emit any personal names, email addresses or identifiable photo contents from the source image.",
+      "Do not change the primary color hue — keep hex #FFD54F as the accent."
+    ]
+  },
+  "exportFormats": ["css-variables.json", "tailwind.theme.json", "figma-tokens.json", "design-tokens.json"],
+  "finalNotes": "This JSON is intentionally explicit (px values, rem equivalents, and exact rgba strings) to let generative UIs reproduce the look consistently. If you want, I can now produce: (A) ready-to-drop CSS variables file, (B) Tailwind config snippet fully filled out, or (C) a small React + Tailwind example page that implements the sign-up layout using these tokens. Which one would you like next?"
+}
+
